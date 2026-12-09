@@ -11,7 +11,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const APP_URL = location.origin + location.pathname;
-const VERSION = '1.5';
+const VERSION = '1.6';
 
 let ses = load(K.ses), D = null, X = null, hide = localStorage.getItem(K.hide) === '1';
 let loading = null;
@@ -96,6 +96,7 @@ const IC = {
   lang: I('<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>'),
   ext: I('<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
   download: I('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>'),
+  bell: I('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
   google: '<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09a6.6 6.6 0 0 1 0-4.18V7.07H2.18a11 11 0 0 0 0 9.86z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.6 10.6 0 0 0 12 1 11 11 0 0 0 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>',
 };
 
@@ -708,7 +709,7 @@ function finance() {
 // ---------------- Cài đặt (ghi vào profile_settings / service_packages, máy tính tự kéo về) ----------------
 const CHEV = IC.next.replace('<svg', '<svg class="chev"');
 const BANKS = [['970436', 'Vietcombank'], ['970415', 'VietinBank'], ['970418', 'BIDV'], ['970405', 'Agribank'], ['970407', 'Techcombank'], ['970422', 'MB Bank'], ['970416', 'ACB'], ['970432', 'VPBank'], ['970423', 'TPBank'], ['970403', 'Sacombank'], ['970441', 'VIB'], ['970443', 'SHB'], ['970437', 'HDBank'], ['970448', 'OCB'], ['970426', 'MSB'], ['970440', 'SeABank'], ['970431', 'Eximbank'], ['970449', 'LPBank'], ['970428', 'Nam A Bank'], ['970409', 'Bac A Bank'], ['970425', 'ABBANK'], ['970454', 'BVBank'], ['970412', 'PVcomBank'], ['970452', 'KienlongBank'], ['970427', 'VietABank'], ['970424', 'Shinhan Bank'], ['546034', 'CAKE'], ['546035', 'Ubank']];
-const SEC = { 'tai-khoan': 'Tài khoản', 'google-calendar': 'Google Calendar', workspace: 'Workspace', 'google-sheets': 'Google Sheets', 'ngon-ngu': 'Ngôn ngữ','thuong-hieu': 'Thương hiệu', 'ngan-hang': 'Ngân hàng nhận tiền', phieu: 'Phiếu xác nhận', goi: 'Gói dịch vụ', 'chi-phi': 'Danh mục chi phí' };
+const SEC = { 'tai-khoan': 'Tài khoản', 'google-calendar': 'Google Calendar', workspace: 'Workspace', 'google-sheets': 'Google Sheets', 'ngon-ngu': 'Ngôn ngữ', 'thong-bao': 'Thông báo', 'thuong-hieu': 'Thương hiệu', 'ngan-hang': 'Ngân hàng nhận tiền', phieu: 'Phiếu xác nhận', goi: 'Gói dịch vụ', 'chi-phi': 'Danh mục chi phí' };
 const THEMES = { auto: 'Theo hệ thống', light: 'Sáng', dark: 'Tối' };
 const theme = () => (THEMES[localStorage.getItem('solo.theme')] ? localStorage.getItem('solo.theme') : 'auto');
 function applyTheme() {
@@ -728,7 +729,7 @@ function avatar(nm, big) {
 function settingsHome() {
   const P = prof(), bank = P.bank_account_no ? ((BANKS.find((b) => b[0] === P.bank_bin) || [])[1] || P.bank_name || 'Đã đặt') : 'Chưa đặt';
   const row = (h, ic, t, sub) => `<a href="#/cai-dat/${h}">${ic}<span>${t}${sub ? `<small>${esc(sub)}</small>` : ''}</span>${CHEV}</a>`;
-  return `<div class="grp">Cá nhân</div><div class="menu">${row('tai-khoan', IC.user, 'Tài khoản', ses.email)}${row('google-calendar', IC.cal, 'Google Calendar', 'Đưa lịch chụp vào lịch điện thoại')}</div>
+  return `<div class="grp">Cá nhân</div><div class="menu">${row('tai-khoan', IC.user, 'Tài khoản', ses.email)}${row('google-calendar', IC.cal, 'Google Calendar', 'Đưa lịch chụp vào lịch điện thoại')}${row('thong-bao', IC.bell, 'Thông báo', 'Nhắc lịch chụp và hạn giao ảnh')}</div>
     <div class="grp">Chung</div><div class="menu">${row('workspace', IC.building, 'Workspace', D.brand)}${row('thuong-hieu', IC.palette, 'Thương hiệu')}${row('ngan-hang', IC.bank, 'Ngân hàng nhận tiền', bank)}${row('phieu', IC.receipt, 'Phiếu xác nhận', 'Cọc mặc định ' + D.depPct + '%')}</div>
     <div class="grp">Studio</div><div class="menu">${row('goi', IC.box, 'Gói dịch vụ', D.packages.length + ' gói')}${row('chi-phi', IC.tagI, 'Danh mục chi phí', (P.expense_categories || D.cats || []).length + ' danh mục')}</div>
     <div class="grp">Tích hợp</div><div class="menu">${row('google-sheets', IC.sheet, 'Google Sheets', 'Xuất dữ liệu ra bảng tính')}</div>
@@ -755,6 +756,7 @@ function settings(sec) {
   }
   if (sec === 'goi') return head('Gói dịch vụ', 'Dùng để điền nhanh giá khi tạo lịch') + packagesView();
   if (sec === 'google-calendar') return head('Google Calendar', 'Đưa lịch chụp vào lịch điện thoại') + calendarPage();
+  if (sec === 'thong-bao') return head('Thông báo', 'Nhắc lịch chụp và hạn giao ảnh') + pushPage();
   if (sec === 'workspace') return head('Workspace', 'Thông tin studio của bạn') + workspacePage();
   if (sec === 'google-sheets') return head('Google Sheets', 'Xuất dữ liệu ra bảng tính') + sheetsPage();
   if (sec === 'ngon-ngu') return head('Ngôn ngữ') + `<div class="menu"><div class="mi"><span>Tiếng Việt</span>${IC.check}</div></div><p class="hint" style="margin:8px 4px">Hiện Solo Studio chỉ có tiếng Việt.</p>`;
@@ -963,6 +965,64 @@ function legal(kind) {
         <button data-act="clear-cache">${IC.trash}<span>Xoá bản tạm trên điện thoại<small>Không ảnh hưởng dữ liệu trên máy tính và trên mây</small></span>${CHEV}</button>
         <button data-act="logout">${IC.out}<span style="color:var(--red)">Đăng xuất</span></button></div>`;
 }
+// ---- Thông báo nhắc lịch (Web Push qua dịch vụ nhac-lich trên Supabase) ----
+const PUSH = { checked: false, busy: false, on: false, prefs: { shoot: true, deadline: true }, err: '' };
+const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:';
+const nhac = (act, extra = {}) => req('POST', '/functions/v1/nhac-lich', { act, ...extra });
+const u8key = (s) => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, (c) => c.charCodeAt(0)); };
+async function pushSub() { const reg = await navigator.serviceWorker.ready; return reg.pushManager.getSubscription(); }
+async function pushLoad() {
+  PUSH.checked = true;
+  try {
+    const s = await pushSub();
+    if (s && Notification.permission === 'granted') {
+      const r = await nhac('state', { endpoint: s.endpoint });
+      PUSH.on = r.on; if (r.prefs) PUSH.prefs = r.prefs;
+      if (!r.on) await nhac('sub', { sub: s.toJSON(), prefs: PUSH.prefs }).then(() => { PUSH.on = true; }); // máy chủ mất đăng ký → gửi lại
+    } else PUSH.on = false;
+    PUSH.err = '';
+  } catch (e) { PUSH.err = viErr(e); }
+  if (location.hash === '#/cai-dat/thong-bao') render();
+}
+async function pushOn() {
+  if (!pushOk()) return toast('Điện thoại này không hỗ trợ thông báo', true);
+  PUSH.busy = true; render();
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') throw new Error(perm === 'denied' ? 'Thông báo đang bị chặn. Mở Cài đặt điện thoại › Ứng dụng › Solo Studio › Thông báo để bật.' : 'Chưa cho phép thông báo');
+    const reg = await navigator.serviceWorker.ready;
+    let s = await reg.pushManager.getSubscription();
+    if (!s) { const { key } = await nhac('key'); s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8key(key) }); }
+    await nhac('sub', { sub: s.toJSON(), prefs: PUSH.prefs });
+    PUSH.on = true; PUSH.err = ''; toast('Đã bật thông báo nhắc lịch');
+  } catch (e) { toast(e.message && !e.status ? e.message : viErr(e), true); }
+  PUSH.busy = false; render();
+}
+async function pushOff() {
+  PUSH.busy = true; render();
+  try { const s = await pushSub(); if (s) { await nhac('unsub', { endpoint: s.endpoint }).catch(() => {}); await s.unsubscribe(); } PUSH.on = false; toast('Đã tắt thông báo'); }
+  catch (e) { toast(viErr(e), true); }
+  PUSH.busy = false; render();
+}
+async function pushPref(k) {
+  PUSH.prefs = { ...PUSH.prefs, [k]: !PUSH.prefs[k] }; render();
+  try { const s = await pushSub(); if (s) await nhac('sub', { sub: s.toJSON(), prefs: PUSH.prefs }); }
+  catch (e) { PUSH.prefs[k] = !PUSH.prefs[k]; render(); toast(viErr(e), true); }
+}
+function pushPage() {
+  if (!pushOk()) return '<div class="card"><div class="empty">Trình duyệt này không hỗ trợ thông báo. Hãy mở bằng app Solo Studio đã cài.</div></div>';
+  if (!PUSH.checked) { pushLoad(); return '<div class="card"><div class="empty">Đang kiểm tra…</div></div>'; }
+  const blocked = Notification.permission === 'denied', dis = PUSH.busy || !PUSH.on ? 'disabled' : '';
+  const sw = (on) => `<i class="sw ${on ? 'on' : ''}"></i>`;
+  return `<div class="menu"><button data-act="push-toggle" ${PUSH.busy ? 'disabled' : ''}>${IC.bell}<span>Nhắc lịch trên điện thoại<small>${PUSH.busy ? 'Đang xử lý…' : PUSH.on ? 'Đang bật' : blocked ? 'Đang bị chặn trong cài đặt điện thoại' : 'Đang tắt'}</small></span>${sw(PUSH.on)}</button></div>
+    <div class="grp">Nhắc gì</div>
+    <div class="menu${PUSH.on ? '' : ' off'}">
+      <button data-act="push-pref" data-v="shoot" ${dis}>${IC.cal}<span>Buổi chụp<small>Trước 1 ngày và trước 2 giờ</small></span>${sw(PUSH.on && PUSH.prefs.shoot)}</button>
+      <button data-act="push-pref" data-v="deadline" ${dis}>${IC.clock}<span>Hạn giao ảnh<small>8 giờ sáng hôm trước và đúng ngày</small></span>${sw(PUSH.on && PUSH.prefs.deadline)}</button></div>
+    ${PUSH.on ? `<button class="btn ghost" data-act="push-test" style="margin-top:14px">${IC.bell}Gửi thử một thông báo</button>` : ''}
+    ${PUSH.err ? `<p class="hint" style="margin:10px 4px;color:var(--red)">${esc(PUSH.err)}</p>` : ''}
+    <p class="hint" style="margin:12px 4px">Thông báo được gửi từ máy chủ trên mây, nên vẫn nhận được khi máy tính tắt và khi app đang đóng. Lịch hẹn đã huỷ hoặc đã giao xong thì không nhắc.</p>`;
+}
 function themeSheet() {
   const t = theme();
   openSheet(`${shHead('Giao diện')}<div class="menu">${Object.entries(THEMES).map(([k, v]) => `<button data-act="theme-set" data-v="${k}"><span>${v}</span>${k === t ? IC.check : ''}</button>`).join('')}</div>`);
@@ -1150,6 +1210,9 @@ const ACT = {
   theme: () => themeSheet(),
   ics: () => { const r = buildIcs(); if (!r.n) return toast('Chưa có lịch chụp nào', true); saveFile(`solo-lich-chup-${stamp()}.ics`, r.text, 'text/calendar;charset=utf-8'); toast(`Đã tải ${r.n} sự kiện · mở bằng Lịch Google`); },
   csv: (el) => exportCsv(el.dataset.v),
+  'push-toggle': () => (PUSH.on ? pushOff() : pushOn()),
+  'push-pref': (el) => pushPref(el.dataset.v),
+  'push-test': async () => { try { const s = await pushSub(); if (!s) throw new Error('Điện thoại này chưa bật thông báo'); await nhac('test', { endpoint: s.endpoint }); toast('Đã gửi · chờ vài giây'); } catch (e) { toast(e.status ? viErr(e) : e.message, true); } },
   'clear-cache': () => confirmSheet('Xoá bản tạm?', 'Dữ liệu trên máy tính và trên mây giữ nguyên. Ứng dụng sẽ tải lại từ mây.', 'Xoá bản tạm', 'clear-cache-go', ''),
   'clear-cache-go': async () => { save(K.data, null); closeSheet(); D = null; render(); await refresh(); toast('Đã xoá bản tạm và tải lại'); },
   'theme-set': (el) => { if (el.dataset.v === 'auto') localStorage.removeItem('solo.theme'); else localStorage.setItem('solo.theme', el.dataset.v); applyTheme(); closeSheet(); render(); },

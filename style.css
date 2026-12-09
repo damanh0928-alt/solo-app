@@ -222,3 +222,4 @@ img.av{object-fit:cover;background:var(--soft)}
 .sh-h button{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:#16161d;color:#fff;padding:11px 18px;border-radius:14px;font-size:14.5px;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #toast.err{background:#b91c1c}
+.menu.off{opacity:.5}
