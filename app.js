@@ -11,7 +11,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const APP_URL = location.origin + location.pathname;
-const VERSION = '1.4';
+const VERSION = '1.5';
 
 let ses = load(K.ses), D = null, X = null, hide = localStorage.getItem(K.hide) === '1';
 let loading = null;
@@ -86,6 +86,16 @@ const IC = {
   box: I('<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>'),
   sunMoon: I('<path d="M12 8a2.8 2.8 0 0 0 4 4"/><path d="M12 3v1M12 20v1M3 12h1M20 12h1M5.6 5.6l.7.7M17.7 17.7l.7.7M5.6 18.4l.7-.7"/><circle cx="12" cy="12" r="4"/>'),
   info: I('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
+  book: I('<path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
+  history: I('<path d="M3 12a9 9 0 1 0 9-9 9.8 9.8 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>'),
+  shield: I('<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'),
+  doc: I('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>'),
+  db: I('<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>'),
+  building: I('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>'),
+  sheet: I('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'),
+  lang: I('<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>'),
+  ext: I('<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
+  download: I('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>'),
   google: '<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09a6.6 6.6 0 0 1 0-4.18V7.07H2.18a11 11 0 0 0 0 9.86z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.6 10.6 0 0 0 12 1 11 11 0 0 0 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>',
 };
 
@@ -147,7 +157,7 @@ async function fetchData() {
     req('GET', '/rest/v1/profile_settings?select=brand_name,photographer_name,phone,email,facebook_url,instagram_url,bank_bin,bank_name,bank_account_no,bank_account_name,default_deposit_pct,expense_categories,confirmation_terms'),
     all('service_packages', 'id,name,description,price,included_photos,extra_photo_price,duration_minutes,is_active,sort_order', 'sort_order,name'),
     all('clients', 'id,full_name,phone,zalo_phone,tag,social_url,notes,created_at', 'id'),
-    all('bookings', 'id,code,client_id,package_id,title,status,shoot_start,shoot_end,location_type,location_note,delivery_deadline,package_name,package_price,included_photos,extra_charges,extra_photos_count,extra_photo_price,discount,total_amount,deposit_required,notes,completed_at,created_at', 'shoot_start'),
+    all('bookings', 'id,code,client_id,package_id,title,status,shoot_start,shoot_end,location_type,location_note,delivery_deadline,package_name,package_price,included_photos,extra_charges,extra_photos_count,extra_photo_price,discount,total_amount,deposit_required,notes,completed_at,created_at,updated_at', 'shoot_start'),
     all('payments', 'id,booking_id,kind,amount,method,paid_at,note,created_at', 'paid_at'),
     all('expenses', 'id,booking_id,category,amount,spent_on,note,created_at', 'spent_on'),
   ]);
@@ -202,13 +212,13 @@ function render() {
   if (!ses) { document.body.className = 'bare'; return loginView(); }
   const bare = ['tao', 'sua'].includes(parts[0]);
   document.body.className = bare ? 'bare' : '';
-  const tab = { 'tong-quan': 'tong-quan', lich: 'lich', khach: 'khach', them: 'them', 'tai-chinh': 'them', 'cai-dat': 'them' }[parts[0]] || '';
+  const tab = { 'tong-quan': 'tong-quan', lich: 'lich', khach: 'khach', them: 'them', 'tai-chinh': 'them', 'cai-dat': 'them', 'nhat-ky': 'them', 'huong-dan': 'them', 'phap-ly': 'them' }[parts[0]] || '';
   for (const a of $$('#tabs a')) a.classList.toggle('on', a.dataset.t === tab);
   $('#fab').hidden = !(parts.length === 1 && (parts[0] === 'tong-quan' || parts[0] === 'lich'));
   if (!D) { $('#view').innerHTML = '<div class="empty" style="padding-top:40vh">Đang tải dữ liệu…</div>'; return; }
   const v = {
     'tong-quan': overview, lich: parts[1] ? bookingDetail : calendar, khach: parts[1] ? clientDetail : clientList,
-    them: more, 'tai-chinh': finance, tao: wizard, sua: wizard, 'khach-moi': clientForm, 'khach-sua': clientForm, 'cai-dat': settings,
+    them: more, 'tai-chinh': finance, tao: wizard, sua: wizard, 'khach-moi': clientForm, 'khach-sua': clientForm, 'cai-dat': settings, 'nhat-ky': activityLog, 'huong-dan': guide, 'phap-ly': legal,
   }[parts[0]] || overview;
   const keepY = render.last === location.hash ? scrollY : 0;
   $('#view').innerHTML = v(parts[1], parts[0]);
@@ -382,7 +392,7 @@ function bookingDetail(id) {
   let h = `<div class="top" style="margin-bottom:8px"><button class="ib" data-act="back" aria-label="Quay lại">${IC.back}</button><span style="flex:1"></span>
       <button class="btn sm ghost" data-act="edit-booking" data-v="${esc(b.id)}">${IC.edit}Sửa</button></div>
     <div class="hero"><h2>${esc(c.full_name || '—')}</h2><p>${esc(b.title || 'Lịch chụp')} · #${esc(b.code)}</p>${st(b.status)}</div>
-    <div class="acts">${tel ? `<a class="btn sm" href="tel:${esc(tel)}">${IC.phone}Gọi</a>` : ''}${zalo ? `<a class="btn sm soft" href="https://zalo.me/${esc(zalo.replace(/^\+84/, '0'))}">${IC.chat}Zalo</a>` : ''}<a class="btn sm ghost" href="#/khach/${esc(c.id)}">${IC.user}Hồ sơ</a></div>
+    <div class="acts">${tel ? `<a class="btn sm" href="tel:${esc(tel)}">${IC.phone}Gọi</a>` : ''}${zalo ? `<a class="btn sm soft" href="https://zalo.me/${esc(zalo.replace(/^\+84/, '0'))}">${IC.chat}Zalo</a>` : ''}<a class="btn sm ghost" href="#/khach/${esc(c.id)}">${IC.user}Hồ sơ</a>${live(b) ? `<a class="btn sm ghost" href="${esc(gcalLink(b))}" target="_blank" rel="noopener noreferrer">${IC.cal}Google Calendar</a>` : ''}</div>
     <div class="card kv">
       <div><span>Ngày chụp</span><b>${dayLong(vnDay(b.shoot_start))}</b></div>
       <div><span>Giờ</span><b>${time(b.shoot_start)}${b.shoot_end ? ' → ' + time(b.shoot_end) : ''}</b></div>
@@ -660,7 +670,14 @@ function more() {
     <div class="menu"><a href="#/tai-chinh">${IC.money}<span>Tài chính</span>${CHEV}</a></div>
     <div class="grp">Hệ thống</div>
     <div class="menu"><a href="#/cai-dat">${IC.gear}<span>Cài đặt</span>${CHEV}</a>
-      <button data-act="reload" id="rl">${IC.reload}<span>Tải lại dữ liệu<small>Cập nhật ${ago(D.at)}</small></span>${CHEV}</button></div>
+      <a href="#/huong-dan">${IC.book}<span>Xem lại hướng dẫn</span>${CHEV}</a>
+      <a href="#/nhat-ky">${IC.history}<span>Nhật ký hoạt động</span>${CHEV}</a></div>
+    <div class="grp">Pháp lý</div>
+    <div class="menu"><a href="#/phap-ly/bao-mat">${IC.shield}<span>Chính sách bảo mật</span>${CHEV}</a>
+      <a href="#/phap-ly/dieu-khoan">${IC.doc}<span>Điều khoản dịch vụ</span>${CHEV}</a>
+      <a href="#/phap-ly/du-lieu">${IC.db}<span>Dữ liệu và quyền truy cập</span>${CHEV}</a></div>
+    <div class="grp">Liên hệ hỗ trợ</div>
+    <div class="menu">${contactRows()}</div>
     <div class="foot">Solo Studio ${VERSION} · đồng bộ với máy tính qua mây</div>`;
 }
 function finance() {
@@ -691,7 +708,7 @@ function finance() {
 // ---------------- Cài đặt (ghi vào profile_settings / service_packages, máy tính tự kéo về) ----------------
 const CHEV = IC.next.replace('<svg', '<svg class="chev"');
 const BANKS = [['970436', 'Vietcombank'], ['970415', 'VietinBank'], ['970418', 'BIDV'], ['970405', 'Agribank'], ['970407', 'Techcombank'], ['970422', 'MB Bank'], ['970416', 'ACB'], ['970432', 'VPBank'], ['970423', 'TPBank'], ['970403', 'Sacombank'], ['970441', 'VIB'], ['970443', 'SHB'], ['970437', 'HDBank'], ['970448', 'OCB'], ['970426', 'MSB'], ['970440', 'SeABank'], ['970431', 'Eximbank'], ['970449', 'LPBank'], ['970428', 'Nam A Bank'], ['970409', 'Bac A Bank'], ['970425', 'ABBANK'], ['970454', 'BVBank'], ['970412', 'PVcomBank'], ['970452', 'KienlongBank'], ['970427', 'VietABank'], ['970424', 'Shinhan Bank'], ['546034', 'CAKE'], ['546035', 'Ubank']];
-const SEC = { 'tai-khoan': 'Tài khoản', 'thuong-hieu': 'Thương hiệu', 'ngan-hang': 'Ngân hàng nhận tiền', phieu: 'Phiếu xác nhận', goi: 'Gói dịch vụ', 'chi-phi': 'Danh mục chi phí' };
+const SEC = { 'tai-khoan': 'Tài khoản', 'google-calendar': 'Google Calendar', workspace: 'Workspace', 'google-sheets': 'Google Sheets', 'ngon-ngu': 'Ngôn ngữ','thuong-hieu': 'Thương hiệu', 'ngan-hang': 'Ngân hàng nhận tiền', phieu: 'Phiếu xác nhận', goi: 'Gói dịch vụ', 'chi-phi': 'Danh mục chi phí' };
 const THEMES = { auto: 'Theo hệ thống', light: 'Sáng', dark: 'Tối' };
 const theme = () => (THEMES[localStorage.getItem('solo.theme')] ? localStorage.getItem('solo.theme') : 'auto');
 function applyTheme() {
@@ -711,11 +728,13 @@ function avatar(nm, big) {
 function settingsHome() {
   const P = prof(), bank = P.bank_account_no ? ((BANKS.find((b) => b[0] === P.bank_bin) || [])[1] || P.bank_name || 'Đã đặt') : 'Chưa đặt';
   const row = (h, ic, t, sub) => `<a href="#/cai-dat/${h}">${ic}<span>${t}${sub ? `<small>${esc(sub)}</small>` : ''}</span>${CHEV}</a>`;
-  return `<div class="grp">Cá nhân</div><div class="menu">${row('tai-khoan', IC.user, 'Tài khoản', ses.email)}</div>
-    <div class="grp">Chung</div><div class="menu">${row('thuong-hieu', IC.palette, 'Thương hiệu', D.brand)}${row('ngan-hang', IC.bank, 'Ngân hàng nhận tiền', bank)}${row('phieu', IC.receipt, 'Phiếu xác nhận', 'Cọc mặc định ' + D.depPct + '%')}</div>
+  return `<div class="grp">Cá nhân</div><div class="menu">${row('tai-khoan', IC.user, 'Tài khoản', ses.email)}${row('google-calendar', IC.cal, 'Google Calendar', 'Đưa lịch chụp vào lịch điện thoại')}</div>
+    <div class="grp">Chung</div><div class="menu">${row('workspace', IC.building, 'Workspace', D.brand)}${row('thuong-hieu', IC.palette, 'Thương hiệu')}${row('ngan-hang', IC.bank, 'Ngân hàng nhận tiền', bank)}${row('phieu', IC.receipt, 'Phiếu xác nhận', 'Cọc mặc định ' + D.depPct + '%')}</div>
     <div class="grp">Studio</div><div class="menu">${row('goi', IC.box, 'Gói dịch vụ', D.packages.length + ' gói')}${row('chi-phi', IC.tagI, 'Danh mục chi phí', (P.expense_categories || D.cats || []).length + ' danh mục')}</div>
+    <div class="grp">Tích hợp</div><div class="menu">${row('google-sheets', IC.sheet, 'Google Sheets', 'Xuất dữ liệu ra bảng tính')}</div>
     <div class="grp">Ứng dụng</div><div class="menu">
       <button data-act="theme">${IC.sunMoon}<span>Giao diện<small>${THEMES[theme()]}</small></span>${CHEV}</button>
+      ${row('ngon-ngu', IC.lang, 'Ngôn ngữ', 'Tiếng Việt')}
       <button data-act="eye">${hide ? IC.eyeOff : IC.eye}<span>Ẩn số tiền<small>Che số tiền trên mọi màn hình</small></span><i class="sw ${hide ? 'on' : ''}"></i></button>
       <div class="mi">${IC.info}<span>Phiên bản<small>Solo Studio ${VERSION}</small></span></div></div>`;
 }
@@ -735,6 +754,10 @@ function settings(sec) {
       <div class="menu" style="margin-top:18px"><button data-act="logout">${IC.out}<span style="color:var(--red)">Đăng xuất</span></button></div>`;
   }
   if (sec === 'goi') return head('Gói dịch vụ', 'Dùng để điền nhanh giá khi tạo lịch') + packagesView();
+  if (sec === 'google-calendar') return head('Google Calendar', 'Đưa lịch chụp vào lịch điện thoại') + calendarPage();
+  if (sec === 'workspace') return head('Workspace', 'Thông tin studio của bạn') + workspacePage();
+  if (sec === 'google-sheets') return head('Google Sheets', 'Xuất dữ liệu ra bảng tính') + sheetsPage();
+  if (sec === 'ngon-ngu') return head('Ngôn ngữ') + `<div class="menu"><div class="mi"><span>Tiếng Việt</span>${IC.check}</div></div><p class="hint" style="margin:8px 4px">Hiện Solo Studio chỉ có tiếng Việt.</p>`;
   if (!D.profile) return head(SEC[sec]) + '<div class="card"><div class="empty">Đang tải cài đặt… Cần có mạng.</div></div>';
   ui.fm = 's';
   if (sec === 'thuong-hieu') {
@@ -764,6 +787,181 @@ function settings(sec) {
     ${inp('s-pct', 'Tỷ lệ cọc mặc định (%)', P.default_deposit_pct ?? 30, 'inputmode="numeric" maxlength="3"')}
     <p class="hint" style="margin-top:-6px">Tự gợi ý số tiền cọc khi tạo lịch chụp.</p>
     <label class="f" style="margin:0"><span>Điều khoản in trên phiếu</span><textarea id="s-terms" style="min-height:160px">${esc(P.confirmation_terms)}</textarea></label></div>${save('Lưu cài đặt')}`;
+}
+// ---------------- Liên hệ, Workspace, Google Calendar/Sheets, Nhật ký, Hướng dẫn, Pháp lý ----------------
+function contactRows() {
+  const P = prof(), fb = P.facebook_url && /^https?:\/\//i.test(P.facebook_url) ? P.facebook_url : '', zalo = telOf(P.phone);
+  if (!fb && !zalo) return `<a href="#/cai-dat/thuong-hieu">${IC.chat}<span>Facebook ${esc(D.brand)}<small>Chưa có — thêm ở Cài đặt › Thương hiệu</small></span>${CHEV}</a>`;
+  return (fb ? `<a href="${esc(fb)}" target="_blank" rel="noopener noreferrer">${IC.chat}<span>Facebook ${esc(D.brand)}</span>${IC.ext}</a>` : '')
+    + (zalo ? `<a href="https://zalo.me/${esc(zalo.replace(/^\+84/, '0'))}" target="_blank" rel="noopener noreferrer">${IC.phone}<span>Zalo ${esc(P.phone)}</span>${IC.ext}</a>` : '');
+}
+function saveFile(name, text, mime) {
+  const url = URL.createObjectURL(new Blob([text], { type: mime }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+const stamp = () => today().replace(/-/g, '');
+function workspacePage() {
+  const P = prof(), live2 = D.bookings.filter(live), done = D.bookings.filter((b) => b.status === 'completed').length;
+  const first = D.bookings.reduce((m, b) => (!m || b.created_at < m ? b.created_at : m), '');
+  return `<div class="card kv">
+      <div><span>Tên studio</span><b>${esc(D.brand)}</b></div>
+      <div><span>Nhiếp ảnh gia</span><b>${esc(P.photographer_name || '—')}</b></div>
+      <div><span>Chủ tài khoản</span><b>${esc(ses.email)}</b></div>
+      <div><span>Dùng từ</span><b>${first ? dmy(vnDay(first)) : '—'}</b></div></div>
+    <div class="grp">Số liệu</div>
+    <div class="card kv">
+      <div><span>Khách hàng</span><b>${num(D.clients.length)}</b></div>
+      <div><span>Lịch hẹn</span><b>${num(live2.length)} <small class="mut">(${num(done)} đã xong)</small></b></div>
+      <div><span>Gói dịch vụ</span><b>${num(D.packages.length)}</b></div>
+      <div><span>Lần thu tiền</span><b>${num(D.payments.length)}</b></div>
+      <div><span>Khoản chi</span><b>${num(D.expenses.length)}</b></div></div>
+    <div class="grp">Lưu trữ</div>
+    <div class="menu"><div class="mi">${IC.db}<span>Kho dữ liệu trên mây<small>Riêng của bạn · tự đồng bộ với Solo trên máy tính</small></span></div>
+      <button data-act="reload" id="rl">${IC.reload}<span>Tải lại dữ liệu<small>Cập nhật ${ago(D.at)}</small></span>${CHEV}</button></div>
+    <a class="link" href="#/cai-dat/thuong-hieu">Sửa tên và thông tin studio</a>`;
+}
+// ---- Google Calendar: tệp .ics (Google Calendar mở được) + nút thêm từng lịch ----
+const icsEsc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const icsTime = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+// gập dòng dài (chuẩn iCalendar), cắt theo ký tự thật để không chẻ đôi emoji/chữ có dấu
+function icsFold(line) { const ch = Array.from(line), out = []; for (let i = 0; i < ch.length; i += 60) out.push((i ? ' ' : '') + ch.slice(i, i + 60).join('')); return out.join('\r\n'); }
+function shootText(b) {
+  const c = X.cli.get(b.client_id) || {};
+  return { title: '📷 ' + (b.title || c.full_name || 'Lịch chụp'), place: [PLACE[b.location_type], b.location_note].filter(Boolean).join(' · '),
+    desc: [`Khách: ${c.full_name || '—'}`, c.phone ? `SĐT: ${c.phone}` : '', `Mã lịch: #${b.code}`, `Trạng thái: ${STATUS[b.status]}`, b.package_name ? `Gói: ${b.package_name}` : '', b.notes || ''].filter(Boolean).join('\n') };
+}
+function buildIcs() {
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Solo Studio//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(D.brand + ' – Lịch chụp'), 'X-WR-TIMEZONE:' + TZ];
+  const now = icsTime(new Date().toISOString());
+  const alarm = (t) => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Nhắc lịch', 'TRIGGER:' + t, 'END:VALARM'];
+  let n = 0;
+  for (const b of D.bookings) {
+    if (!live(b)) continue;
+    const t = shootText(b), end = b.shoot_end || new Date(Date.parse(b.shoot_start) + 2 * 3600e3).toISOString();
+    L.push('BEGIN:VEVENT', 'UID:solo-' + b.id + '@solo-studio', 'DTSTAMP:' + now, 'DTSTART:' + icsTime(b.shoot_start), 'DTEND:' + icsTime(end),
+      'SUMMARY:' + icsEsc(t.title), 'LOCATION:' + icsEsc(t.place), 'DESCRIPTION:' + icsEsc(t.desc), ...alarm('-P1D'), ...alarm('-PT2H'), 'END:VEVENT'); n++;
+    if (b.delivery_deadline && b.status !== 'completed') {
+      const c = X.cli.get(b.client_id) || {};
+      L.push('BEGIN:VEVENT', 'UID:solo-dl-' + b.id + '@solo-studio', 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + b.delivery_deadline.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + addDays(b.delivery_deadline, 1).replace(/-/g, ''),
+        'SUMMARY:' + icsEsc('🖼 Hạn giao ảnh: ' + (c.full_name || b.title || '#' + b.code)), 'DESCRIPTION:' + icsEsc('Mã lịch: #' + b.code), ...alarm('-P1D'), 'END:VEVENT'); n++;
+    }
+  }
+  L.push('END:VCALENDAR');
+  return { text: L.map(icsFold).join('\r\n') + '\r\n', n };
+}
+function gcalLink(b) {
+  const t = shootText(b), end = b.shoot_end || new Date(Date.parse(b.shoot_start) + 2 * 3600e3).toISOString();
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: t.title, dates: icsTime(b.shoot_start) + '/' + icsTime(end), details: t.desc, location: t.place, ctz: TZ });
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+function calendarPage() {
+  const up = D.bookings.filter((b) => live(b) && b.shoot_start >= startOf(today())).length;
+  return `<div class="card"><p style="margin:0 0 12px">Tải tệp lịch rồi mở bằng <b>Google Calendar</b> để thêm toàn bộ lịch chụp và hạn giao ảnh vào lịch điện thoại. Mỗi buổi chụp có nhắc trước <b>1 ngày</b> và <b>2 giờ</b>.</p>
+      <div class="sum"><span>Buổi chụp sắp tới</span><b>${up}</b></div>
+      <button class="btn" data-act="ics" style="margin-top:12px">${IC.download}Tải tệp lịch (.ics)</button></div>
+    <div class="card"><h3 style="margin-top:0">Cách thêm vào Google Calendar</h3>
+      <p class="sub" style="margin:0">1. Bấm <b>Tải tệp lịch</b>.<br>2. Mở thông báo "Đã tải xuống" và chọn <b>Lịch Google</b>.<br>3. Bấm <b>Nhập</b>.<br>Khi lịch thay đổi, tải và nhập lại: lịch cũ được cập nhật, không bị nhân đôi.</p></div>
+    <p class="hint" style="margin:0 4px">Muốn thêm một buổi lẻ: mở lịch hẹn đó và bấm <b>Google Calendar</b>.</p>`;
+}
+// ---- Google Sheets: xuất CSV (UTF-8 có BOM để Excel/Sheets đọc đúng tiếng Việt) ----
+const csvCell = (v) => { const s = v == null ? '' : String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const toCsv = (rows) => '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+function exportCsv(kind) {
+  let rows, name;
+  if (kind === 'lich') {
+    rows = [['Mã lịch', 'Khách', 'SĐT', 'Tên lịch', 'Trạng thái', 'Ngày chụp', 'Giờ', 'Nơi chụp', 'Hạn giao ảnh', 'Gói', 'Tổng tiền', 'Đã thu', 'Còn lại', 'Ghi chú']];
+    for (const b of D.bookings.slice().sort((a, c) => a.shoot_start.localeCompare(c.shoot_start))) {
+      const c = X.cli.get(b.client_id) || {}, paid = X.paid.get(b.id) || 0;
+      rows.push([b.code, c.full_name, c.phone, b.title, STATUS[b.status], dmy(vnDay(b.shoot_start)), time(b.shoot_start) + (b.shoot_end ? '–' + time(b.shoot_end) : ''), [PLACE[b.location_type], b.location_note].filter(Boolean).join(' · '),
+        b.delivery_deadline ? dmy(b.delivery_deadline) : '', b.package_name, b.total_amount || 0, paid, (b.total_amount || 0) - paid, b.notes]);
+    }
+    name = 'lich-hen';
+  } else if (kind === 'khach') {
+    rows = [['Họ tên', 'SĐT', 'Zalo', 'Phân loại', 'Số lịch', 'Đã thu', 'Mạng xã hội', 'Ghi chú', 'Ngày thêm']];
+    for (const c of D.clients) {
+      const bs = (X.byClient.get(c.id) || []).filter(live);
+      rows.push([c.full_name, c.phone, c.zalo_phone, TAG[c.tag] || '', bs.length, bs.reduce((s, b) => s + (X.paid.get(b.id) || 0), 0), c.social_url, c.notes, c.created_at ? dmy(vnDay(c.created_at)) : '']);
+    }
+    name = 'khach-hang';
+  } else {
+    rows = [['Ngày', 'Loại', 'Nội dung', 'Khách / Danh mục', 'Phương thức', 'Thu', 'Chi', 'Ghi chú']];
+    const all2 = [];
+    for (const p of D.payments) { const b = X.bk.get(p.booking_id) || {}, c = X.cli.get(b.client_id) || {}; all2.push([vnDay(p.paid_at), 'Thu', KIND[p.kind] + (b.code ? ' · #' + b.code : ''), c.full_name || '', METHOD[p.method] || '', p.kind === 'refund' ? -p.amount : p.amount, '', p.note]); }
+    for (const e of D.expenses) all2.push([e.spent_on, 'Chi', 'Chi phí', e.category, '', '', e.amount, e.note]);
+    all2.sort((a, b) => a[0].localeCompare(b[0]));
+    rows.push(...all2.map((r) => [dmy(r[0]), ...r.slice(1)]));
+    name = 'thu-chi';
+  }
+  saveFile(`solo-${name}-${stamp()}.csv`, toCsv(rows), 'text/csv;charset=utf-8');
+  toast(`Đã tải ${rows.length - 1} dòng`);
+}
+function sheetsPage() {
+  const b = (k, ic, t, n) => `<button data-act="csv" data-v="${k}">${ic}<span>${t}<small>${n} dòng</small></span>${IC.download}</button>`;
+  return `<div class="menu">${b('lich', IC.cal, 'Lịch hẹn', D.bookings.length)}${b('khach', IC.users, 'Khách hàng', D.clients.length)}${b('thu-chi', IC.money, 'Thu – chi', D.payments.length + D.expenses.length)}</div>
+    <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Mở bằng Google Sheets</h3>
+      <p class="sub" style="margin:0">Tải tệp .csv về rồi mở bằng ứng dụng <b>Google Trang tính</b>, hoặc vào sheets.google.com › Tệp › Nhập › Tải lên. Excel cũng mở được và đọc đúng tiếng Việt.</p></div>`;
+}
+// ---- Nhật ký hoạt động: dựng từ thời điểm tạo/sửa của dữ liệu (không có bảng nhật ký riêng) ----
+function activityLog() {
+  const ev = [], name = (b) => (X.cli.get(b.client_id) || {}).full_name || '—';
+  for (const b of D.bookings) {
+    if (b.created_at) ev.push({ t: b.created_at, ic: IC.cal, s: `Tạo lịch #${b.code}`, d: name(b) + ' · chụp ' + dmy(vnDay(b.shoot_start)), h: '#/lich/' + b.id });
+    if (b.completed_at) ev.push({ t: b.completed_at, ic: IC.check, s: `Hoàn thành lịch #${b.code}`, d: name(b), h: '#/lich/' + b.id });
+    else if (b.updated_at && b.created_at && Date.parse(b.updated_at) - Date.parse(b.created_at) > 60000) ev.push({ t: b.updated_at, ic: IC.edit, s: `Cập nhật lịch #${b.code}`, d: name(b) + ' · ' + STATUS[b.status], h: '#/lich/' + b.id });
+  }
+  for (const c of D.clients) if (c.created_at) ev.push({ t: c.created_at, ic: IC.user, s: 'Thêm khách hàng', d: c.full_name, h: '#/khach/' + c.id });
+  for (const p of D.payments) { const b = X.bk.get(p.booking_id) || {}; ev.push({ t: p.created_at || p.paid_at, ic: IC.money, s: (p.kind === 'refund' ? 'Hoàn ' : 'Thu ') + money(p.amount), d: KIND[p.kind] + ' · ' + name(b), h: '#/lich/' + p.booking_id }); }
+  for (const e of D.expenses) ev.push({ t: e.created_at || e.spent_on, ic: IC.wallet, s: 'Chi ' + money(e.amount), d: e.category + (e.note ? ' · ' + e.note : ''), h: '#/tai-chinh' });
+  ev.sort((a, b) => b.t.localeCompare(a.t));
+  let h = `<div class="top"><button class="ib" data-act="back" aria-label="Quay lại">${IC.back}</button><h1 style="font-size:22px">Nhật ký hoạt động<small>Việc làm gần đây trên điện thoại và máy tính</small></h1></div>`;
+  if (!ev.length) return h + '<div class="card"><div class="empty">Chưa có hoạt động nào.</div></div>';
+  let last = '';
+  for (const e of ev.slice(0, 150)) {
+    const d = vnDay(e.t);
+    if (d !== last) { if (last) h += '</div>'; h += `<div class="day">${dayShort(d)}${d === today() ? '<span class="today">Hôm nay</span>' : ''}</div><div class="menu">`; last = d; }
+    h += `<a href="${esc(e.h)}">${e.ic}<span>${e.s}<small>${esc(e.d)}</small></span><i>${time(e.t)}</i></a>`;
+  }
+  return h + '</div>';
+}
+// ---- Hướng dẫn & Pháp lý: trang tĩnh ----
+function guide() {
+  const st = (n, t, p) => `<div class="card"><div class="sec"><i class="ic">${n}</i><b>${t}</b></div><p class="sub" style="margin:0">${p}</p></div>`;
+  return `<div class="top"><button class="ib" data-act="back" aria-label="Quay lại">${IC.back}</button><h1 style="font-size:22px">Hướng dẫn<small>Dùng Solo Studio trên điện thoại</small></h1></div>`
+    + st(1, 'Đăng nhập & đồng bộ', 'Đăng nhập đúng tài khoản Google đã dùng ở Solo trên máy tính. Sửa ở đâu thì bên kia cũng tự cập nhật sau vài giây — máy tính cần đang mở Solo và có mạng.')
+    + st(2, 'Tạo lịch hẹn', 'Bấm nút <b>+</b> ở Tổng quan hoặc Lịch hẹn, đi qua 4 bước: khách hàng → ngày giờ, nơi chụp, hạn giao ảnh → gói dịch vụ, giảm giá, cọc → xác nhận.')
+    + st(3, 'Xác nhận, giao ảnh, huỷ', 'Mở một lịch hẹn để <b>Xác nhận lịch</b>, bấm <b>Đã giao xong</b> khi giao ảnh, hoặc <b>Huỷ lịch</b> (vẫn khôi phục được ở mục Đã huỷ).')
+    + st(4, 'Ghi nhận tiền', 'Trong lịch hẹn bấm <b>+ Ghi nhận thanh toán</b> mỗi lần khách trả tiền. Số còn nợ tự tính. Chi phí ghi ở <b>Tài chính › + Chi phí</b>.')
+    + st(5, 'Gọi & nhắn khách', 'Ở hồ sơ khách hoặc lịch hẹn có nút <b>Gọi</b> và <b>Zalo</b>.')
+    + st(6, 'Ẩn số tiền', 'Bấm hình con mắt ở Tổng quan (hoặc Cài đặt › Ẩn số tiền) để che số tiền khi đưa máy cho khách xem.')
+    + st(7, 'Đưa lịch vào Google Calendar', 'Cài đặt › Google Calendar › Tải tệp lịch, rồi mở bằng Lịch Google. Mỗi buổi có nhắc trước 1 ngày và 2 giờ.')
+    + st(8, 'Xuất bảng tính', 'Cài đặt › Google Sheets để tải lịch hẹn, khách hàng, thu chi dạng bảng tính.');
+}
+function legal(kind) {
+  const head2 = (t) => `<div class="top"><button class="ib" data-act="back" aria-label="Quay lại">${IC.back}</button><h1 style="font-size:22px">${t}</h1></div>`;
+  const sec = (t, p) => `<div class="card"><h3 style="margin-top:0">${t}</h3><p class="sub" style="margin:0">${p}</p></div>`;
+  if (kind === 'bao-mat') return head2('Chính sách bảo mật')
+    + sec('Dữ liệu gì được lưu', 'Khách hàng, lịch chụp, thu chi, gói dịch vụ và thông tin studio do bạn nhập. Khi đăng nhập Google, ứng dụng chỉ nhận tên, email và ảnh đại diện.')
+    + sec('Lưu ở đâu', 'Trên máy tính chạy Solo Studio và trong kho dữ liệu trên mây (Supabase) của riêng studio. Điện thoại giữ một bản tạm để mở nhanh khi mạng yếu. Mọi đường truyền đều mã hoá (HTTPS).')
+    + sec('Ai xem được', 'Chỉ tài khoản Google đã được cấp quyền cho studio. Dữ liệu không được bán, không dùng để quảng cáo, không gửi cho bên thứ ba ngoài nhà cung cấp lưu trữ.')
+    + sec('Quyền của bạn', 'Bạn có thể xuất toàn bộ dữ liệu (Cài đặt › Google Sheets), xoá bản tạm trên điện thoại hoặc đăng xuất bất cứ lúc nào (Thêm › Dữ liệu và quyền truy cập).');
+  if (kind === 'dieu-khoan') return head2('Điều khoản dịch vụ')
+    + sec('Phạm vi sử dụng', 'Solo Studio dùng để quản lý lịch chụp, khách hàng và tiền của studio bạn. Bạn chịu trách nhiệm về nội dung mình nhập, kể cả thông tin cá nhân của khách hàng.')
+    + sec('Tài khoản', 'Giữ an toàn tài khoản Google dùng để đăng nhập. Ai đăng nhập được tài khoản đó sẽ xem và sửa được dữ liệu studio.')
+    + sec('Sao lưu', 'Nên sao lưu định kỳ thư mục dữ liệu trên máy tính (Cài đặt › Dữ liệu trong Solo trên máy tính). Kho dữ liệu trên mây gói miễn phí có thể tạm dừng nếu lâu không dùng; mở Solo trên máy tính sẽ dùng lại bình thường.')
+    + sec('Giới hạn', 'Ứng dụng được cung cấp nguyên trạng. Hãy kiểm tra lại số tiền và lịch hẹn quan trọng trước khi gửi cho khách.');
+  const P = prof();
+  return head2('Dữ liệu và quyền truy cập')
+    + `<div class="grp">Quyền ứng dụng dùng</div><div class="menu">
+        <div class="mi">${IC.google}<span>Tài khoản Google<small>Tên, email, ảnh đại diện — chỉ để đăng nhập</small></span></div>
+        <div class="mi">${IC.db}<span>Bộ nhớ của ứng dụng<small>Lưu bản tạm dữ liệu để mở nhanh</small></span></div>
+        <div class="mi">${IC.shield}<span>Không dùng<small>Vị trí, danh bạ, máy ảnh, micro, thông báo đẩy</small></span></div></div>
+      <div class="grp">Dữ liệu của studio</div><div class="card kv">
+        <div><span>Khách hàng</span><b>${num(D.clients.length)}</b></div><div><span>Lịch hẹn</span><b>${num(D.bookings.length)}</b></div>
+        <div><span>Thu / chi</span><b>${num(D.payments.length)} / ${num(D.expenses.length)}</b></div><div><span>Tài khoản ngân hàng</span><b>${P.bank_account_no ? 'Đã lưu' : 'Chưa lưu'}</b></div></div>
+      <div class="menu" style="margin-top:12px"><a href="#/cai-dat/google-sheets">${IC.download}<span>Xuất toàn bộ dữ liệu</span>${CHEV}</a>
+        <button data-act="clear-cache">${IC.trash}<span>Xoá bản tạm trên điện thoại<small>Không ảnh hưởng dữ liệu trên máy tính và trên mây</small></span>${CHEV}</button>
+        <button data-act="logout">${IC.out}<span style="color:var(--red)">Đăng xuất</span></button></div>`;
 }
 function themeSheet() {
   const t = theme();
@@ -950,6 +1148,10 @@ const ACT = {
   // ---- cài đặt ----
   'set-save': (el) => setSave(el.dataset.v),
   theme: () => themeSheet(),
+  ics: () => { const r = buildIcs(); if (!r.n) return toast('Chưa có lịch chụp nào', true); saveFile(`solo-lich-chup-${stamp()}.ics`, r.text, 'text/calendar;charset=utf-8'); toast(`Đã tải ${r.n} sự kiện · mở bằng Lịch Google`); },
+  csv: (el) => exportCsv(el.dataset.v),
+  'clear-cache': () => confirmSheet('Xoá bản tạm?', 'Dữ liệu trên máy tính và trên mây giữ nguyên. Ứng dụng sẽ tải lại từ mây.', 'Xoá bản tạm', 'clear-cache-go', ''),
+  'clear-cache-go': async () => { save(K.data, null); closeSheet(); D = null; render(); await refresh(); toast('Đã xoá bản tạm và tải lại'); },
   'theme-set': (el) => { if (el.dataset.v === 'auto') localStorage.removeItem('solo.theme'); else localStorage.setItem('solo.theme', el.dataset.v); applyTheme(); closeSheet(); render(); },
   'pkg-new': () => pkgSheet(null),
   'pkg-edit': (el) => pkgSheet(el.dataset.v),
