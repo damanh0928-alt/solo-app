@@ -1,14 +1,14 @@
 {
   "name": "Solo Studio",
   "short_name": "Solo Studio",
-  "description": "Theo dõi lịch chụp, khách hàng và thu chi của Solo Studio",
+  "description": "Lịch chụp, khách hàng và thu chi của Solo Studio — đồng bộ với máy tính",
   "lang": "vi",
   "start_url": "./#/tong-quan",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#f4f4f7",
+  "theme_color": "#f4f4f7",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
