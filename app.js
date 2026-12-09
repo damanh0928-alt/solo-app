@@ -11,6 +11,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const APP_URL = location.origin + location.pathname;
+const VERSION = '1.4';
 
 let ses = load(K.ses), D = null, X = null, hide = localStorage.getItem(K.hide) === '1';
 let loading = null;
@@ -78,6 +79,13 @@ const IC = {
   layers: I('<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'),
   trash: I('<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>'),
   edit: I('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+  receipt: I('<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+  gear: I('<path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'),
+  palette: I('<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2a10 10 0 0 0 0 20 1.7 1.7 0 0 0 1.7-1.7c0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.7 1.7 0 0 1 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/>'),
+  bank: I('<path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>'),
+  box: I('<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>'),
+  sunMoon: I('<path d="M12 8a2.8 2.8 0 0 0 4 4"/><path d="M12 3v1M12 20v1M3 12h1M20 12h1M5.6 5.6l.7.7M17.7 17.7l.7.7M5.6 18.4l.7-.7"/><circle cx="12" cy="12" r="4"/>'),
+  info: I('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
   google: '<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09a6.6 6.6 0 0 1 0-4.18V7.07H2.18a11 11 0 0 0 0 9.86z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.6 10.6 0 0 0 12 1 11 11 0 0 0 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>',
 };
 
@@ -98,7 +106,8 @@ async function req(method, path, body, opt = {}) {
   return j;
 }
 function setSes(d) {
-  ses = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000, email: (d.user && d.user.email) || (ses && ses.email) || '', name: (d.user && d.user.user_metadata && (d.user.user_metadata.full_name || d.user.user_metadata.name)) || (ses && ses.name) || '' };
+  ses = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000, email: (d.user && d.user.email) || (ses && ses.email) || '', name: (d.user && d.user.user_metadata && (d.user.user_metadata.full_name || d.user.user_metadata.name)) || (ses && ses.name) || '',
+    pic: (d.user && d.user.user_metadata && (d.user.user_metadata.avatar_url || d.user.user_metadata.picture)) || (ses && ses.pic) || '' };
   save(K.ses, ses);
 }
 let refreshing = null;
@@ -640,25 +649,19 @@ async function clientSave(id) {
 
 // ---------------- Thêm + Tài chính ----------------
 function more() {
-  const nm = ses.name || D.who || 'Tài khoản';
+  const nm = myName();
   return `<div class="top"><h1>Thêm</h1></div>
-    <div class="menu"><div class="me"><div class="av">${esc((nm.trim().split(/\s+/).pop() || '?')[0].toUpperCase())}</div><div><b>${esc(nm)}</b><small>${esc(ses.email)}</small></div></div></div>
-    <div class="grp">Tạo nhanh</div>
-    <div class="menu"><a href="#/tao" data-act="new-on" data-v="${today()}">${IC.cam}<span>Tạo lịch hẹn</span>${CHEV}</a>
-      <a href="#/khach-moi">${IC.user}<span>Thêm khách hàng</span>${CHEV}</a>
-      <button data-act="exp-new">${IC.wallet}<span>Thêm chi phí</span>${CHEV}</button></div>
+    <div class="menu"><a class="me" href="#/cai-dat/tai-khoan">${avatar(nm)}<div style="flex:1;min-width:0"><b>${esc(nm)}</b><small>${esc(ses.email)}</small></div>${CHEV}</a></div>
+    <div class="grp">Lịch hẹn</div>
+    <div class="menu"><a href="#/cai-dat/phieu">${IC.receipt}<span>Phiếu xác nhận</span>${CHEV}</a></div>
     <div class="grp">Vận hành</div>
-    <div class="menu"><a href="#/khach">${IC.users}<span>Khách hàng</span><i>${D.clients.length}</i>${CHEV}</a>
-      <a href="#/lich" data-act="cal-list">${IC.cal}<span>Danh sách lịch hẹn</span>${CHEV}</a></div>
+    <div class="menu"><a href="#/khach">${IC.users}<span>Khách hàng</span>${CHEV}</a></div>
     <div class="grp">Tiền</div>
-    <div class="menu"><a href="#/tai-chinh">${IC.money}<span>Thu – chi</span>${CHEV}</a>
-      <button data-act="eye">${hide ? IC.eyeOff : IC.eye}<span>Ẩn số tiền</span><i class="sw ${hide ? 'on' : ''}"></i></button></div>
-    <div class="grp">Cài đặt</div>
-    <div class="menu">${settingsMenu()}</div>
+    <div class="menu"><a href="#/tai-chinh">${IC.money}<span>Tài chính</span>${CHEV}</a></div>
     <div class="grp">Hệ thống</div>
-    <div class="menu"><button data-act="reload" id="rl">${IC.reload}<span>Tải lại dữ liệu</span><i>${ago(D.at)}</i></button>
-      <button data-act="logout">${IC.out}<span style="color:var(--red)">Đăng xuất</span></button></div>
-    <div class="foot">Solo Studio · dữ liệu đồng bộ với máy tính qua mây</div>`;
+    <div class="menu"><a href="#/cai-dat">${IC.gear}<span>Cài đặt</span>${CHEV}</a>
+      <button data-act="reload" id="rl">${IC.reload}<span>Tải lại dữ liệu<small>Cập nhật ${ago(D.at)}</small></span>${CHEV}</button></div>
+    <div class="foot">Solo Studio ${VERSION} · đồng bộ với máy tính qua mây</div>`;
 }
 function finance() {
   const m = ui.month2 || today().slice(0, 7);
@@ -667,7 +670,7 @@ function finance() {
   for (const p of D.payments) if (vnDay(p.paid_at).slice(0, 7) === m) rows.push({ d: vnDay(p.paid_at), t: p.paid_at, p });
   for (const e of D.expenses) if (e.spent_on.slice(0, 7) === m) rows.push({ d: e.spent_on, t: e.spent_on + 'T23:59' + (e.created_at || ''), e });
   rows.sort((a, b) => b.d.localeCompare(a.d) || b.t.localeCompare(a.t));
-  let h = `<div class="top"><button class="ib" data-act="back" aria-label="Quay lại">${IC.back}</button><h1 style="font-size:22px">Thu – chi</h1><button class="btn sm" data-act="exp-new">+ Chi phí</button></div>
+  let h = `<div class="top"><button class="ib" data-act="back" aria-label="Quay lại">${IC.back}</button><h1 style="font-size:22px">Tài chính</h1><button class="btn sm" data-act="exp-new">+ Chi phí</button></div>
     <div class="mnav"><button class="ib" data-act="month2" data-v="-1" aria-label="Tháng trước">${IC.back}</button><b>${monthName(m)}</b><button class="ib" data-act="month2" data-v="1" aria-label="Tháng sau">${IC.next}</button></div>
     <div class="card"><div class="money-grid"><div><span>Đã thu</span><b class="ok">${money(n.revenue)}</b></div><div><span>Chi phí</span><b>${money(n.expense)}</b></div><div class="wide"><span>Thực nhận</span><b class="${n.profit < 0 ? 'bad' : ''}">${money(n.profit)}</b></div></div></div>`;
   if (!rows.length) return h + '<div class="card"><div class="empty">Tháng này chưa có khoản thu chi nào.</div></div>';
@@ -688,22 +691,50 @@ function finance() {
 // ---------------- Cài đặt (ghi vào profile_settings / service_packages, máy tính tự kéo về) ----------------
 const CHEV = IC.next.replace('<svg', '<svg class="chev"');
 const BANKS = [['970436', 'Vietcombank'], ['970415', 'VietinBank'], ['970418', 'BIDV'], ['970405', 'Agribank'], ['970407', 'Techcombank'], ['970422', 'MB Bank'], ['970416', 'ACB'], ['970432', 'VPBank'], ['970423', 'TPBank'], ['970403', 'Sacombank'], ['970441', 'VIB'], ['970443', 'SHB'], ['970437', 'HDBank'], ['970448', 'OCB'], ['970426', 'MSB'], ['970440', 'SeABank'], ['970431', 'Eximbank'], ['970449', 'LPBank'], ['970428', 'Nam A Bank'], ['970409', 'Bac A Bank'], ['970425', 'ABBANK'], ['970454', 'BVBank'], ['970412', 'PVcomBank'], ['970452', 'KienlongBank'], ['970427', 'VietABank'], ['970424', 'Shinhan Bank'], ['546034', 'CAKE'], ['546035', 'Ubank']];
-const SEC = { 'thuong-hieu': 'Thương hiệu', 'ngan-hang': 'Ngân hàng nhận tiền', goi: 'Gói chụp', phieu: 'Phiếu & chi phí' };
+const SEC = { 'tai-khoan': 'Tài khoản', 'thuong-hieu': 'Thương hiệu', 'ngan-hang': 'Ngân hàng nhận tiền', phieu: 'Phiếu xác nhận', goi: 'Gói dịch vụ', 'chi-phi': 'Danh mục chi phí' };
+const THEMES = { auto: 'Theo hệ thống', light: 'Sáng', dark: 'Tối' };
+const theme = () => (THEMES[localStorage.getItem('solo.theme')] ? localStorage.getItem('solo.theme') : 'auto');
+function applyTheme() {
+  const t = theme();
+  if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#0c0c10' : '#f4f4f7';
+}
 const prof = () => (D && D.profile) || {};
-function settingsMenu() {
+const myName = () => ses.name || D.who || 'Tài khoản';
+function avatar(nm, big) {
+  const s = big ? ' style="width:84px;height:84px;font-size:32px"' : '';
+  return ses.pic && /^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//.test(ses.pic)
+    ? `<img class="av" src="${esc(ses.pic)}" alt="" referrerpolicy="no-referrer"${s}>`
+    : `<div class="av"${s}>${esc((nm.trim().split(/\s+/).pop() || '?')[0].toUpperCase())}</div>`;
+}
+function settingsHome() {
   const P = prof(), bank = P.bank_account_no ? ((BANKS.find((b) => b[0] === P.bank_bin) || [])[1] || P.bank_name || 'Đã đặt') : 'Chưa đặt';
-  return `<a href="#/cai-dat/thuong-hieu">${IC.studio}<span>Thương hiệu</span><i>${esc(D.brand)}</i>${CHEV}</a>
-    <a href="#/cai-dat/ngan-hang">${IC.wallet}<span>Ngân hàng nhận tiền</span><i>${esc(bank)}</i>${CHEV}</a>
-    <a href="#/cai-dat/goi">${IC.cam}<span>Gói chụp</span><i>${D.packages.length}</i>${CHEV}</a>
-    <a href="#/cai-dat/phieu">${IC.note}<span>Phiếu & chi phí</span><i>Cọc ${D.depPct}%</i>${CHEV}</a>`;
+  const row = (h, ic, t, sub) => `<a href="#/cai-dat/${h}">${ic}<span>${t}${sub ? `<small>${esc(sub)}</small>` : ''}</span>${CHEV}</a>`;
+  return `<div class="grp">Cá nhân</div><div class="menu">${row('tai-khoan', IC.user, 'Tài khoản', ses.email)}</div>
+    <div class="grp">Chung</div><div class="menu">${row('thuong-hieu', IC.palette, 'Thương hiệu', D.brand)}${row('ngan-hang', IC.bank, 'Ngân hàng nhận tiền', bank)}${row('phieu', IC.receipt, 'Phiếu xác nhận', 'Cọc mặc định ' + D.depPct + '%')}</div>
+    <div class="grp">Studio</div><div class="menu">${row('goi', IC.box, 'Gói dịch vụ', D.packages.length + ' gói')}${row('chi-phi', IC.tagI, 'Danh mục chi phí', (P.expense_categories || D.cats || []).length + ' danh mục')}</div>
+    <div class="grp">Ứng dụng</div><div class="menu">
+      <button data-act="theme">${IC.sunMoon}<span>Giao diện<small>${THEMES[theme()]}</small></span>${CHEV}</button>
+      <button data-act="eye">${hide ? IC.eyeOff : IC.eye}<span>Ẩn số tiền<small>Che số tiền trên mọi màn hình</small></span><i class="sw ${hide ? 'on' : ''}"></i></button>
+      <div class="mi">${IC.info}<span>Phiên bản<small>Solo Studio ${VERSION}</small></span></div></div>`;
 }
 function settings(sec) {
   const P = prof();
   const head = (t, sub) => `<div class="top" style="margin-bottom:10px"><button class="ib" data-act="back" aria-label="Quay lại">${IC.back}</button><h1 style="font-size:22px">${t}${sub ? `<small>${sub}</small>` : ''}</h1></div>`;
   const inp = (id, label, val, extra = '') => `<label class="f"><span>${label}</span><input id="${id}" value="${esc(val)}" autocomplete="off" ${extra}></label>`;
   const save = (t) => `<button class="btn" data-act="set-save" data-v="${sec}" id="sgo">${t}</button>`;
-  if (!SEC[sec]) return head('Cài đặt', 'Đồng bộ với Solo trên máy tính') + `<div class="menu">${settingsMenu()}</div>`;
-  if (sec === 'goi') return head('Gói chụp', 'Dùng để điền nhanh giá khi tạo lịch') + packagesView();
+  if (!SEC[sec]) return head('Cài đặt', 'Cấu hình studio của bạn') + settingsHome();
+  if (sec === 'tai-khoan') {
+    const nm = myName();
+    return head('Tài khoản') + `<div class="card" style="text-align:center;padding:24px 16px">
+        <div style="display:flex;justify-content:center;margin-bottom:12px">${avatar(nm, true)}</div>
+        <b style="font-size:19px;display:block">${esc(nm)}</b><span class="mut">${esc(ses.email)}</span></div>
+      <div class="menu"><div class="mi">${IC.google}<span>Đăng nhập bằng Google<small>Dùng chung dữ liệu với Solo trên máy tính</small></span></div>
+        <button data-act="reload" id="rl">${IC.reload}<span>Tải lại dữ liệu<small>Cập nhật ${ago(D.at)}</small></span>${CHEV}</button></div>
+      <div class="menu" style="margin-top:18px"><button data-act="logout">${IC.out}<span style="color:var(--red)">Đăng xuất</span></button></div>`;
+  }
+  if (sec === 'goi') return head('Gói dịch vụ', 'Dùng để điền nhanh giá khi tạo lịch') + packagesView();
   if (!D.profile) return head(SEC[sec]) + '<div class="card"><div class="empty">Đang tải cài đặt… Cần có mạng.</div></div>';
   ui.fm = 's';
   if (sec === 'thuong-hieu') {
@@ -725,11 +756,18 @@ function settings(sec) {
       ${inp('s-name', 'Tên chủ tài khoản', P.bank_account_name, 'placeholder="NGUYEN VAN A" style="text-transform:uppercase"')}
       <p class="hint" style="margin:0">Viết hoa không dấu, đúng như trên app ngân hàng. Để trống cả ba ô để bỏ tài khoản.</p></div>${save('Lưu tài khoản')}`;
   }
-  return head('Phiếu & chi phí') + `<div class="card">
+  if (sec === 'chi-phi') {
+    return head('Danh mục chi phí', 'Dùng khi ghi chi phí') + `<div class="card">
+      <label class="f" style="margin:0"><span>Mỗi dòng một danh mục</span><textarea id="s-cats" style="min-height:220px">${esc((P.expense_categories || []).join('\n'))}</textarea></label></div>${save('Lưu danh mục')}`;
+  }
+  return head('Phiếu xác nhận', 'Gửi khách khi chốt lịch') + `<div class="card">
     ${inp('s-pct', 'Tỷ lệ cọc mặc định (%)', P.default_deposit_pct ?? 30, 'inputmode="numeric" maxlength="3"')}
     <p class="hint" style="margin-top:-6px">Tự gợi ý số tiền cọc khi tạo lịch chụp.</p>
-    <label class="f"><span>Điều khoản in trên phiếu</span><textarea id="s-terms" style="min-height:120px">${esc(P.confirmation_terms)}</textarea></label>
-    <label class="f" style="margin:0"><span>Danh mục chi phí (mỗi dòng một danh mục)</span><textarea id="s-cats" style="min-height:160px">${esc((P.expense_categories || []).join('\n'))}</textarea></label></div>${save('Lưu cài đặt')}`;
+    <label class="f" style="margin:0"><span>Điều khoản in trên phiếu</span><textarea id="s-terms" style="min-height:160px">${esc(P.confirmation_terms)}</textarea></label></div>${save('Lưu cài đặt')}`;
+}
+function themeSheet() {
+  const t = theme();
+  openSheet(`${shHead('Giao diện')}<div class="menu">${Object.entries(THEMES).map(([k, v]) => `<button data-act="theme-set" data-v="${k}"><span>${v}</span>${k === t ? IC.check : ''}</button>`).join('')}</div>`);
 }
 async function setSave(sec) {
   const v = (s) => ($(s) ? $(s).value : '').trim();
@@ -750,12 +788,14 @@ async function setSave(sec) {
       const b = BANKS.find((x) => x[0] === bin);
       row = { bank_bin: bin, bank_name: b ? b[1] : (P.bank_bin === bin && P.bank_name) || 'Mã ' + bin, bank_account_no: no, bank_account_name: name };
     }
+  } else if (sec === 'chi-phi') {
+    const cats = [...new Set($('#s-cats').value.split('\n').map((s) => s.trim()).filter(Boolean))];
+    if (!cats.length) return toast('Cần ít nhất một danh mục chi phí', true);
+    row = { expense_categories: cats };
   } else {
     const pct = Number(v('#s-pct'));
     if (!/^\d{1,3}$/.test(v('#s-pct')) || pct > 100) return toast('Tỷ lệ cọc từ 0 đến 100', true);
-    const cats = [...new Set($('#s-cats').value.split('\n').map((s) => s.trim()).filter(Boolean))];
-    if (!cats.length) return toast('Cần ít nhất một danh mục chi phí', true);
-    row = { default_deposit_pct: pct, confirmation_terms: v('#s-terms') || null, expense_categories: cats };
+    row = { default_deposit_pct: pct, confirmation_terms: v('#s-terms') || null };
   }
   const btn = $('#sgo'); btn.disabled = true;
   try {
@@ -909,6 +949,8 @@ const ACT = {
   'sheet-close': () => closeSheet(),
   // ---- cài đặt ----
   'set-save': (el) => setSave(el.dataset.v),
+  theme: () => themeSheet(),
+  'theme-set': (el) => { if (el.dataset.v === 'auto') localStorage.removeItem('solo.theme'); else localStorage.setItem('solo.theme', el.dataset.v); applyTheme(); closeSheet(); render(); },
   'pkg-new': () => pkgSheet(null),
   'pkg-edit': (el) => pkgSheet(el.dataset.v),
   'pk-active': () => { ui.pkg.active = !ui.pkg.active; $('#pk-sw').classList.toggle('on', ui.pkg.active); },
@@ -990,6 +1032,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && se
 setInterval(() => { if (!document.hidden && ses && !ui.fm && $('#sheet').hidden) refresh(true); }, 30000);
 
 // ---------------- khởi động ----------------
+applyTheme();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 (async () => {
   if (!location.hash.startsWith('#/') && !location.search.includes('code=') && !location.search.includes('error')) history.replaceState(null, '', location.pathname + location.search + '#/tong-quan');
   await finishOAuth();
