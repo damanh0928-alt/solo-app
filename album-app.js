@@ -201,7 +201,9 @@ function albumNew() {
 const alDriveId = (s) => { s = String(s || '').trim(); const m = /\/folders\/([A-Za-z0-9_-]{10,})/.exec(s) || /[?&]id=([A-Za-z0-9_-]{10,})/.exec(s) || /^([A-Za-z0-9_-]{15,})$/.exec(s); return m ? m[1] : null; };
 
 /* ---------------- bảng trượt ---------------- */
-function alLink(a) { return alBase() + 'album.html#t=' + a.token; }
+// Tên miền "thân thiện": trang solochonanh.github.io chỉ chuyển khách sang album.html của app (link ngắn: /#<mã>)
+const AL_FRIENDLY = 'https://solochonanh.github.io/';
+function alLink(a) { const b = alBase(); return b === AL_FRIENDLY ? b + '#' + a.token : b + 'album.html#t=' + a.token; }
 function alBase() { const d = load('solo.alDomain'); return d || APP_URL.replace(/[^/]*$/, ''); }
 function alMsg(a) {
   const l = [`Chào ${a.client_name || 'bạn'}, mình gửi album "${a.name}" để bạn chọn ảnh nhé:`, alLink(a), ''];
@@ -226,11 +228,11 @@ function alShareSheet() {
 function alDomainSheet() {
   const def = APP_URL.replace(/[^/]*$/, ''), cur = alBase();
   const mine = load('solo.alDomains') || [];
-  const row = (u, label, tag) => `<button data-act="al-dom-pick" data-v="${esc(u)}">${tag === 'def' ? IC.drive : IC.globe}<span>${esc(u.replace(/^https?:\/\//, '').replace(/\/$/, ''))}<small>${label}</small></span>${u === cur ? `<i style="color:var(--pri)">${IC.check}</i>` : ''}</button>`;
+  const row = (u, label, tag) => `<button data-act="al-dom-pick" data-v="${esc(u)}">${tag === 'def' ? IC.drive : IC.globe}<span>${esc(u.replace(/^https?:\/\//, '').replace(/\/$/, ''))}${tag === 'fr' ? ' <em class="al-tag">Thân thiện</em>' : ''}<small>${label}</small></span>${u === cur ? `<i style="color:var(--pri)">${IC.check}</i>` : ''}</button>`;
   openSheet(`${shHead('Chọn tên miền chia sẻ')}
     <div class="menu"><button data-act="al-dom-new">${IC.shield}<span>Tạo tên miền riêng của bạn<small>Link mang tên studio, ví dụ chonanh.tenstudio.vn</small></span>${CHEV}</button></div>
-    <div class="menu" style="margin-top:10px">${row(def, 'Mặc định · địa chỉ app Solo', 'def')}${mine.map((u) => row(u, 'Tên miền riêng')).join('')}</div>
-    <p class="hint">Tên miền riêng cần trỏ về GitHub Pages của app trước (làm một lần, xem hướng dẫn ở Solo trên máy tính → Album → nút chia sẻ).</p>`);
+    <div class="menu" style="margin-top:10px">${row(def, 'Mặc định · địa chỉ app Solo', 'def')}${row(AL_FRIENDLY, 'Link ngắn, dễ nhớ với khách', 'fr')}${mine.filter((u) => u !== AL_FRIENDLY).map((u) => row(u, 'Tên miền riêng')).join('')}</div>
+    <p class="hint">Tên miền riêng cần trỏ về solochonanh.github.io trước (làm một lần, xem hướng dẫn ở Solo trên máy tính → Album → nút chia sẻ).</p>`);
 }
 function alCodesSheet() {
   const a = AL.cur;
@@ -318,7 +320,7 @@ Object.assign(ACT, {
   'al-domain': () => alDomainSheet(),
   'al-dom-pick': (el) => { const def = APP_URL.replace(/[^/]*$/, ''); save('solo.alDomain', el.dataset.v === def ? null : el.dataset.v); toast('Đã đổi tên miền chia sẻ'); alShareSheet(); },
   'al-dom-new': () => openSheet(`${shHead('Tên miền riêng của bạn')}<label class="f"><span>Tên miền</span><input id="al-dom-in" placeholder="chonanh.tenstudio.vn" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <p class="hint">Cần làm một lần: tạo bản ghi CNAME trỏ về <b>damanh0928-alt.github.io</b> ở nơi mua tên miền, rồi thêm tên miền vào GitHub Pages của app (Settings → Pages → Custom domain).</p>
+    <p class="hint">Cần làm một lần: tạo bản ghi CNAME trỏ về <b>solochonanh.github.io</b> ở nơi mua tên miền, rồi thêm tên miền vào kho solochonanh.github.io trên GitHub (Settings → Pages → Custom domain).</p>
     <div class="btns"><button class="btn ghost" data-act="al-domain">Quay lại</button><button class="btn" data-act="al-dom-add">Thêm</button></div>`),
   'al-dom-add': () => {
     let s = $('#al-dom-in').value.trim().toLowerCase(); if (!s) return toast('Nhập tên miền', true);
