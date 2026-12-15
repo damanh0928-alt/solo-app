@@ -136,7 +136,7 @@ function alPhotos(a) {
       <div class="al-cv" style="aspect-ratio:16/9">${a.cover_file ? alImg(a.cover_file, 900).replace('<img', `<img style="object-position:50% ${a.cover_y ?? 50}%"`) : ''}</div>
       <div style="padding:14px 16px 16px"><h2 style="margin:0;font-size:20px">${esc(a.name)}</h2>${a.client_name ? `<p class="hint" style="margin:2px 0 8px">${esc(a.client_name)}</p>` : ''}
         <div class="al-ln">${alChip(a.status)}<span>${num(a.photo_count)} ảnh</span>${due ? `<span class="${due.cls}">${due.t}</span>` : ''}</div>
-        ${a.status === 'draft' ? `<p class="hint" style="margin:10px 0 0">${a.prep && a.prep.stage === 'error' ? '<span style="color:var(--red)">Chuẩn bị lỗi: ' + esc(a.prep.error || '') + '</span><br>Mở Solo trên máy tính → Album để thử lại.' : 'Đang chờ Solo trên máy tính lấy danh sách ảnh từ Drive (máy tính cần mở Solo và Fast Drive). Xong là gửi link cho khách được.'}</p>`
+        ${a.status === 'draft' ? `<p class="hint" style="margin:10px 0 0">${a.prep && a.prep.stage === 'error' ? '<span style="color:var(--red)">Chuẩn bị lỗi: ' + esc(a.prep.error || '') + '</span><br>Mở Solo trên máy tính → Album để thử lại.' : 'Đang chờ Solo trên máy tính lấy danh sách ảnh từ Drive (máy tính cần đang mở Solo). Xong là gửi link cho khách được.'}</p>`
           : `<p style="margin:12px 0 6px">Đã chọn <b>${num(s.picked)}${alMax(a)}</b></p>${a.max_select > 0 && !a.multi ? `<div class="al-meter big"><i style="width:${pct}%"></i></div>` : ''}
         <div class="al-2"><button class="btn ghost" data-act="al-codes" ${s.picked ? '' : 'disabled'}>${IC.check}Ds mã ảnh <b>${num(s.picked)}</b></button><button class="btn ghost" data-act="al-notes" ${s.notes ? '' : 'disabled'}>${IC.chat}Ghi chú <b>${num(s.notes)}</b></button></div>`}
         ${acts.length ? `<div class="al-2" style="margin-top:8px">${acts.map(([v, t], i) => `<button class="btn ${i ? 'ghost' : ''}" data-act="al-status" data-v="${v}">${t}</button>`).join('')}</div>` : ''}
@@ -182,14 +182,13 @@ function albumNew() {
   ui.fm = 'al';
   AL.nf = AL.nf || { links: [''], download: false, watermark: true, multi: false };
   const N = AL.nf;
-  const bks = (D.bookings || []).filter((b) => b.status !== 'cancelled').slice().sort((x, y) => y.shoot_start.localeCompare(x.shoot_start)).slice(0, 60);
   return `<div class="top" style="margin-bottom:10px"><button class="ib" data-act="al-new-close" aria-label="Đóng">${IC.x}</button><h1 style="font-size:22px">Tạo album</h1></div>
     <div class="card"><h3>Thư mục Drive</h3><p class="sub">Dán link thư mục chứa ảnh (tối đa 5). Thư mục cần chia sẻ "Bất kỳ ai có đường liên kết"; nếu là thư mục của anh, Solo trên máy tính sẽ tự bật.</p>
       ${N.links.map((l, i) => `<label class="f"><span>Link thư mục ${i + 1}</span><input data-alnk="${i}" value="${esc(l)}" placeholder="https://drive.google.com/drive/folders/…" inputmode="url" autocomplete="off"></label>`).join('')}
       ${N.links.length < 5 ? '<button class="link" data-act="al-addlink" style="margin:0">+ Thêm thư mục Drive</button>' : ''}</div>
     <div class="card">
       <label class="f"><span>Tên album</span><input id="an-name" maxlength="120" placeholder="Ví dụ: Gia đình Hạnh"></label>
-      <label class="f"><span>Lịch chụp (không bắt buộc)</span><select id="an-bk"><option value="">— Không liên kết —</option>${bks.map((b) => { const c = X.cli.get(b.client_id); return `<option value="${esc(b.id)}">${esc(dmy(vnDay(b.shoot_start)) + ' · ' + (c ? c.full_name : b.title || '#' + b.code))}</option>`; }).join('')}</select></label>
+      <label class="f"><span>Lịch chụp (không bắt buộc)</span></label><button type="button" class="al-pick" data-act="an-bk"><span>${esc(alBkLabel(N.bk))}</span>${CHEV}</button>
       <label class="f"><span>Tên khách hàng</span><input id="an-client" maxlength="120"></label>
       <label class="f"><span>Số điện thoại khách</span><input id="an-phone" inputmode="tel" maxlength="20"></label>
       <label class="f"><span>Ghi chú cho khách</span><textarea id="an-note" maxlength="255"></textarea></label>
@@ -197,7 +196,7 @@ function albumNew() {
       <label class="f" style="margin:0"><span>Số ngày giao ảnh</span><input id="an-days" type="number" inputmode="numeric" value="7"></label></div>
     <div class="menu"><button data-act="an-tg" data-v="download"><span>Cho phép khách tải ảnh</span>${alSw(N.download)}</button><button data-act="an-tg" data-v="watermark"><span>Hiện chữ chìm (watermark)</span>${alSw(N.watermark)}</button><button data-act="an-tg" data-v="multi"><span>Nhiều người chọn ảnh riêng</span>${alSw(N.multi)}</button></div>
     <button class="btn" data-act="an-save" id="an-go">Tạo album</button>
-    <p class="hint">Sau khi tạo, Solo trên máy tính (đang mở, có Fast Drive) sẽ lấy danh sách ảnh trong vòng 1 phút. Xong là có link gửi khách.</p>`;
+    <p class="hint">Sau khi tạo, Solo trên máy tính (đang mở) sẽ lấy danh sách ảnh trong vòng 1 phút. Xong là có link gửi khách.</p>`;
 }
 const alDriveId = (s) => { s = String(s || '').trim(); const m = /\/folders\/([A-Za-z0-9_-]{10,})/.exec(s) || /[?&]id=([A-Za-z0-9_-]{10,})/.exec(s) || /^([A-Za-z0-9_-]{15,})$/.exec(s); return m ? m[1] : null; };
 
@@ -301,7 +300,7 @@ async function alCreate() {
   const ids = []; for (const l of N.links.filter(Boolean)) { const id = alDriveId(l); if (!id) return toast('Link chưa đúng: ' + l.slice(0, 40), true); if (!ids.includes(id)) ids.push(id); }
   if (!ids.length) return toast('Dán ít nhất một link thư mục Drive', true);
   const name = v('#an-name'); if (!name) return toast('Nhập tên album', true);
-  const row = { name, client_name: v('#an-client') || null, client_phone: v('#an-phone') || null, booking_id: $('#an-bk').value || null, note: v('#an-note') || null, max_select: Math.max(0, Math.round(+v('#an-max') || 0)), delivery_days: Math.max(0, Math.round(+v('#an-days') || 0)), allow_download: N.download, watermark: N.watermark, multi: N.multi, status: 'draft', prep: { sources: ids.map((id) => ({ type: 'drive', id, share: true })), stage: 'queued', from: 'phone' } };
+  const row = { name, client_name: v('#an-client') || null, client_phone: v('#an-phone') || null, booking_id: N.bk || null, note: v('#an-note') || null, max_select: Math.max(0, Math.round(+v('#an-max') || 0)), delivery_days: Math.max(0, Math.round(+v('#an-days') || 0)), allow_download: N.download, watermark: N.watermark, multi: N.multi, status: 'draft', prep: { sources: ids.map((id) => ({ type: 'drive', id, share: true })), stage: 'queued', from: 'phone' } };
   const btn = $('#an-go'); btn.disabled = true;
   try { const a = await ins('albums', row); AL.nf = null; ui.fm = null; toast('Đã tạo album'); await alLoad(); location.replace('#/album/' + a.id); }
   catch (e) { toast(viErr(e), true); btn.disabled = false; }
@@ -357,11 +356,28 @@ Object.assign(ACT, {
   'an-save': () => alCreate(),
   'al-new-close': () => { AL.nf = null; ui.fm = null; if (history.length > 1) history.back(); else go('#/album'); },
 });
-document.addEventListener('change', (e) => {
-  if (e.target.id !== 'an-bk') return;
-  const b = X.bk.get(e.target.value); if (!b) return; const c = X.cli.get(b.client_id);
-  const set = (id, val) => { const el = $(id); if (el && !el.value && val) el.value = val; };
-  set('#an-client', c && c.full_name); set('#an-phone', c && c.phone); set('#an-name', [b.title || (c && c.full_name), dmy(vnDay(b.shoot_start)).slice(0, 5)].filter(Boolean).join(' '));
+// Chọn lịch chụp: bảng trượt gọn có ô tìm (thay ô chọn mặc định của Android, vốn chữ to chiếm cả màn hình)
+const alBkName = (b) => { const c = X.cli.get(b.client_id); return (c && c.full_name) || b.title || '#' + b.code; };
+const alBkLabel = (id) => { const b = id && X.bk.get(id); return b ? dmy(vnDay(b.shoot_start)) + ' · ' + alBkName(b) : '— Không liên kết —'; };
+function alBkRows(q) {
+  const f = fold(q).trim();
+  const all = (D.bookings || []).filter((b) => b.status !== 'cancelled').slice().sort((x, y) => y.shoot_start.localeCompare(x.shoot_start));
+  const list = (f ? all.filter((b) => fold(alBkName(b) + ' ' + (b.title || '') + ' ' + b.code + ' ' + dmy(vnDay(b.shoot_start))).includes(f)) : all).slice(0, 80);
+  const cur = AL.nf && AL.nf.bk, t = today();
+  const row = (id, name, sub) => `<button class="al-bk ${cur === id || (!cur && !id) ? 'on' : ''}" data-act="an-bk-pick" data-v="${esc(id)}"><span><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${cur === id || (!cur && !id) ? IC.check : ''}</button>`;
+  return (f ? '' : row('', 'Không liên kết', '')) + list.map((b) => { const d = vnDay(b.shoot_start); return row(b.id, alBkName(b), dmy(d) + (d === t ? ' · hôm nay' : d > t ? ' · sắp tới' : '') + (b.title && b.title !== alBkName(b) ? ' · ' + b.title : '')); }).join('')
+    + (list.length ? '' : '<div class="empty" style="padding:24px 0">Không thấy lịch chụp nào.</div>');
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'al-bk-q') $('#al-bks').innerHTML = alBkRows(e.target.value); });
+Object.assign(ACT, {
+  'an-bk': () => openSheet(`${shHead('Chọn lịch chụp')}<input id="al-bk-q" class="al-bk-q" placeholder="Tìm tên khách, ngày…" autocomplete="off"><div class="al-bks" id="al-bks">${alBkRows('')}</div>`),
+  'an-bk-pick': (el) => {
+    const id = el.dataset.v || null; AL.nf.bk = id; closeSheet();
+    const btn = $('[data-act="an-bk"] span'); if (btn) btn.textContent = alBkLabel(id);
+    const b = id && X.bk.get(id); if (!b) return; const c = X.cli.get(b.client_id);
+    const set = (s, val) => { const x = $(s); if (x && !x.value && val) x.value = val; };
+    set('#an-client', c && c.full_name); set('#an-phone', c && c.phone); set('#an-name', [b.title || (c && c.full_name), dmy(vnDay(b.shoot_start)).slice(0, 5)].filter(Boolean).join(' '));
+  },
 });
 // app.js có thể đã vẽ màn hình trước khi file này nạp xong
 if (route()[0] === 'album' && typeof D !== 'undefined' && D) render();
