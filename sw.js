@@ -1,6 +1,6 @@
 // Chỉ lưu khung app để mở được khi mất mạng. Dữ liệu (Supabase) không đi qua đây.
-const CACHE = 'solo-app-v9';
-const SHELL = ['./', 'index.html', 'config.js?v=7', 'app.js?v=8', 'style.css?v=7', 'album-app.js?v=8', 'album-app.css?v=8', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'solo-app-v10';
+const SHELL = ['./', 'index.html', 'config.js?v=7', 'app.js?v=8', 'style.css?v=7', 'album-app.js?v=8', 'album-app.css?v=9', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 // cache: 'reload' / 'no-cache': GitHub Pages cho trình duyệt giữ tệp 10 phút; luôn hỏi lại máy chủ để nhận bản mới ngay.
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

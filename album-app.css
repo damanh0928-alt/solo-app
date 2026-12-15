@@ -50,3 +50,5 @@ label.f:has(+ .al-pick) { margin-bottom: 0; }
 .al-bk small { font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .al-bk svg { width: 18px; height: 18px; color: var(--pri); flex: none; }
 .al-bk.on b { color: var(--pri); }
+/* Chữ ghi chú đặt ngay dưới nút: .hint mặc định kéo lên 8px (để sát ô nhập) nên bị dính vào nút */
+.btn + .hint, .btn + .link + .hint { margin: 12px 4px 14px; line-height: 1.45; }
