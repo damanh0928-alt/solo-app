@@ -223,3 +223,19 @@ img.av{object-fit:cover;background:var(--soft)}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:#16161d;color:#fff;padding:11px 18px;border-radius:14px;font-size:14.5px;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #toast.err{background:#b91c1c}
 .menu.off{opacity:.5}
+
+/* Trang Thông báo */
+.np-intro{color:var(--mut);font-size:15px;line-height:1.45;margin:0 4px 4px}
+.grp.np-g{margin-top:22px}
+.np-sub{color:var(--mut);font-size:14px;line-height:1.45;margin:-4px 4px 10px}
+.np-ic{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.np-ic svg{width:18px;height:18px}
+.np-ic.gry{background:var(--soft);color:var(--mut)}
+.np-dev{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.np-dev .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.np-dev .bd b{font-size:16px}.np-dev .bd small{color:var(--mut);font-size:13px}
+.np-dev .btn{width:auto;flex:none;margin:0;padding:0 16px}
+.np-leads{padding:14px}
+.np-leads .chips{margin:0}
+.np-c{display:inline-flex;align-items:center;gap:7px}
+.np-c i{width:6px;height:6px;border-radius:50%;background:currentColor}

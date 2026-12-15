@@ -1,0 +1,37 @@
+/* Tab Album trong app điện thoại (dùng biến màu của style.css) */
+.al-card { display: block; padding: 0; overflow: hidden; color: inherit; text-decoration: none; }
+.al-cv { position: relative; aspect-ratio: 16/8; background: var(--soft); overflow: hidden; }
+.al-cv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al-new { position: absolute; top: 10px; right: 10px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+.al-bd { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
+.al-bd b { font-size: 16px; }
+.al-bd small { color: var(--mut); font-size: 13px; }
+.al-ln { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--mut); }
+.al-ln .bad { color: var(--red); font-weight: 600; } .al-ln .warn { color: var(--warn); font-weight: 600; } .al-ln .sky { color: var(--sky); font-weight: 600; }
+.al-st { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+.al-st.sky { background: var(--skyb); color: var(--sky); } .al-st.warn { background: var(--warnb); color: var(--warn); } .al-st.ok { background: var(--okb); color: var(--ok); } .al-st.gry { background: var(--gryb); color: var(--gry); }
+.al-meter { height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 4px; }
+.al-meter.big { height: 8px; }
+.al-meter i { display: block; height: 100%; background: var(--pri); border-radius: 99px; }
+.al-tabs { margin-bottom: 14px; }
+.al-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.al-tabs svg { width: 18px; height: 18px; }
+.al-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.al-2 .btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; height: auto; padding: 8px 10px; font-size: 14px; white-space: nowrap; margin: 0; }
+.al-2 .btn svg { width: 17px; height: 17px; flex: none; }
+.al-2 .btn b { margin-left: 4px; }
+.al-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.al-ph { position: relative; aspect-ratio: 1; background: var(--soft); border-radius: 6px; overflow: hidden; }
+.al-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al-ph.pk { outline: 3px solid var(--pri); outline-offset: -3px; }
+.al-ph i { position: absolute; right: 5px; bottom: 5px; width: 24px; height: 24px; border-radius: 50%; background: var(--pri); color: #fff; display: flex; align-items: center; justify-content: center; }
+.al-ph i svg { width: 15px; height: 15px; }
+.al-ph em { position: absolute; left: 5px; top: 5px; font-style: normal; font-size: 11px; font-weight: 700; background: var(--sky); color: #fff; padding: 2px 7px; border-radius: 99px; }
+.al-ph em.gry { background: rgba(0,0,0,.55); }
+.al-ph u { position: absolute; left: 5px; bottom: 5px; color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.al-ph u svg { width: 16px; height: 16px; }
+.al-link { padding: 12px; border-radius: 12px; background: var(--soft); font-size: 13px; word-break: break-all; }
+.al-codes { padding: 12px; border-radius: 12px; background: var(--soft); font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; max-height: 34vh; overflow: auto; }
+.al-big img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 10px; background: #111; display: block; }
+.al-mini { width: 52px; height: 52px; border-radius: 8px; overflow: hidden; flex: none; background: var(--soft); }
+.al-mini img { width: 100%; height: 100%; object-fit: cover; }
