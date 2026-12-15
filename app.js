@@ -11,7 +11,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const APP_URL = location.origin + location.pathname;
-const VERSION = '1.7';
+const VERSION = '1.8';
 
 let ses = load(K.ses), D = null, X = null, hide = localStorage.getItem(K.hide) === '1';
 let loading = null;
@@ -1331,5 +1331,20 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme
   if (D) index(D);
   render();
   if (ses) { if (D) bar('Đang cập nhật…'); refresh(true); }
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    // Tự cập nhật: mỗi lần mở lại app thì hỏi có bản mới không; bản mới nhận quyền điều khiển thì tải lại trang
+    // (chờ nếu đang điền dở biểu mẫu hay đang mở bảng trượt, để không mất chữ đang gõ).
+    const hadCtl = !!navigator.serviceWorker.controller;
+    let pending = false;
+    const safe = () => !ui.fm && $('#sheet').hidden;
+    const reloadIfSafe = () => { if (pending && safe()) { pending = false; location.reload(); } };
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadCtl) return; pending = true; reloadIfSafe(); });
+    addEventListener('hashchange', () => setTimeout(reloadIfSafe, 0));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {});
+      reloadIfSafe();
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
+  }
 })();
